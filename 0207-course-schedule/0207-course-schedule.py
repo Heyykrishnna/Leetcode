@@ -3,7 +3,7 @@ class Solution:
         prem = { i:[] for i in range(numCourses) }
         for i, j in prerequisites:
             prem[i].append(j)
-        
+
         vis = set()
         def f(i):
             if i in vis:
@@ -15,10 +15,11 @@ class Solution:
             for j in prem[i]:
                 if not f(j):
                     return False
+                
             vis.remove(i)
             prem[i] = []
             return True
-
+        
         for i in range(numCourses):
             if not f(i):
                 return False
