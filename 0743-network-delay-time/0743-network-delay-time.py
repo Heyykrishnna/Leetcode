@@ -13,9 +13,9 @@ class Solution:
 
             if n1 in vis:
                 continue
-            
-            vis.add(n1)
+
             ans = max(ans, w1)
+            vis.add(n1)
 
             for n2, w2 in prem[n1]:
                 if n2 not in vis:
